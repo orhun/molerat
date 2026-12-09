@@ -5,6 +5,15 @@ version = "0.1.0"
 authors = ["Orhun Parmaksız <orhunparmaksiz@gmail.com>"]
 license = "MIT OR Apache-2.0"
 readme = "README.md"
+include = [
+    "/src/**",
+    "/examples/**",
+    "/tests/**",
+    "/assets/accerciser.png",
+    "/README.md",
+    "/RATATUI_MIGRATION.md",
+    "/LICENSE-*",
+]
 repository = "https://github.com/orhun/molerat"
 documentation = "https://docs.rs/molerat"
 keywords = ["accessibility", "ui", "ratatui", "mcp", "agents"]
