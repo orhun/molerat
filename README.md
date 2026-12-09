@@ -11,6 +11,8 @@
   <a href="https://ratatui.rs"><img src="https://img.shields.io/badge/supports-ratatui-E8AAA4?logo=ratatui&logoColor=white&labelColor=1C1C1D&color=E8AAA4" alt="Supports Ratatui"></a>
 </p>
 
+<p align="center"><strong>Read the blog post: <a href="https://blog.orhun.dev/introducing-molerat/">Introducing Molerat</a></strong></p>
+
 https://github.com/user-attachments/assets/0b7aeead-cbdf-4928-ace3-aa3feea08628
 
 <details>
