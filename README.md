@@ -125,6 +125,9 @@ https://github.com/user-attachments/assets/ff256f9a-4f7b-4374-a7d3-5d91e2ebec55
 
 You can use the [AT-SPI](https://en.wikipedia.org/wiki/Assistive_Technology_Service_Provider_Interface) to expose your UI/actions to screen readers on Linux!
 
+> [!NOTE]
+> To try it, run [Orca](https://gitlab.gnome.org/GNOME/orca) (`orca`) or enable a screen reader in your desktop's accessibility settings.
+
 1. Enable `atspi` feature:
 
 ```bash
