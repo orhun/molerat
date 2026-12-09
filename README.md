@@ -24,6 +24,7 @@ https://github.com/user-attachments/assets/0b7aeead-cbdf-4928-ace3-aa3feea08628
 - [Integrations](#integrations)
   - [Screen readers](#screen-readers)
   - [Agents](#agents)
+- [Ratatui](#ratatui)
 - [License](#license)
 - [Copyright](#copyright)
 
@@ -104,11 +105,6 @@ cargo install molerat --features mcp --bin molerat-mcp
 cargo run --example ratatui-recipe-mcp --features mcp
 ```
 
-The examples above are built with [Ratatui](https://ratatui.rs/), but **molerat** is not designed for any specific UI framework.
-
-> [!TIP]
-> If you want to integrate **molerat** with Ratatui, see the [migration guide](./RATATUI_MIGRATION.md) or simply give that document as a prompt to your agent 🧀
-
 ## Showcase
 
 Here is [knife](https://github.com/bl4ckr0ss3/knife) (a reverse-engineering TUI) solving a crackme challenge:
@@ -171,6 +167,23 @@ let mut molerat = Molerat::<Message>::new_mcp("Notes")?;
 ```
 
 That's it! Your app is now agentic and can be controlled by your favorite agent.
+
+## Ratatui
+
+The [examples](#examples) above are built with [Ratatui](https://ratatui.rs/), but **molerat** is not designed for any specific UI framework.
+
+If you want to integrate **molerat** with Ratatui, see the [migration guide](./RATATUI_MIGRATION.md) or simply give that document as a prompt to your agent 🧀
+
+When adding Molerat to a Ratatui app, map widgets to their semantic meaning:
+
+| **Ratatui widget**                                                                                                                                                                        | **Molerat semantic component**                                                                                                                                                                                                                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [List](https://docs.rs/ratatui/latest/ratatui/widgets/struct.List.html)                                                                                                                   | [`list_box`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.list_box) and [`list_box_option`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.list_box_option)                                                                                                                                                                                                     |
+| [Paragraph](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Paragraph.html)                                                                                                         | [`paragraph`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.paragraph)                                                                                                                                                                                                                                                                                                         |
+| [Gauge](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Gauge.html)                                                                                                                 | [`progress`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.progress)                                                                                                                                                                                                                                                                                                           |
+| [Table](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Table.html)                                                                                                                 | [`table`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.table), [`row`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.row), and [`cell`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.cell)                                                                                                                                                     |
+| [Block](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Block.html), when it groups meaningful content                                                                              | [`group`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.group)                                                                                                                                                                                                                                                                                                                 |
+| Custom widgets, such as a [Canvas](https://docs.rs/ratatui/latest/ratatui/widgets/canvas/struct.Canvas.html) or [Chart](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Chart.html) | Describe meaningful content with [`group`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.group), [`text`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.text), or [`list`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.list) and expose available actions with [`button`](https://docs.rs/molerat/latest/molerat/struct.Ui.html#method.button) |
 
 ## License
 
