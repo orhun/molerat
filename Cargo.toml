@@ -39,7 +39,7 @@ mcp = [
 # Core
 accesskit = "0.25.0"
 # AT-SPI via AccessKit: https://docs.rs/accesskit_unix
-accesskit_unix = { version = "0.23.0", optional = true }
+accesskit_unix = { version = "0.24.2", optional = true }
 # MCP via the official Rust SDK: https://docs.rs/rmcp
 dirs = { version = "7.0.0", optional = true }
 ipc-rpc = { version = "3.0.1", optional = true }
